@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queueboard · Jobs</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><nav><strong><i aria-hidden="true"></i>Queueboard</strong><a href="/docs">API docs ↗</a><span id="live" role="status">Connecting…</span></nav></header>
+<main>
+<div class="top"><div><small>LOCAL WORKSPACE</small><h1>Background jobs</h1></div>
+<button type="button" id="new">＋ New job</button></div>
+<section aria-label="Queue totals" id="metrics">
+<div>Waiting<b id="waiting">–</b></div><div>Running<b id="running">–</b></div>
+<div>Completed<b id="done">–</b></div><div>Failed<b id="dead">–</b></div>
+</section>
+<p role="alert" id="error"></p>
+<div class="columns">
+<section class="panel">
+<div class="bar"><h2>Recent jobs</h2><select id="filter" aria-label="Filter by status">
+<option value="">All states</option><option value="queued">Queued</option><option value="running">Running</option>
+<option value="retry">Retrying</option><option value="done">Completed</option><option value="dead">Failed</option><option value="cancelled">Cancelled</option>
+</select></div>
+<div id="jobs"></div>
+</section>
+<section class="panel">
+<div class="bar"><h2 id="heading">Job details</h2><button id="cancel" class="ghost" hidden>Cancel job</button></div>
+<div id="details" aria-live="polite"></div>
+</section>
+</div>
+<footer>Latest 50 jobs per filter · Waiting includes scheduled retries · All times local</footer>
+</main>
+<dialog id="composer">
+<form id="form">
+<div class="bar"><h2>New job</h2><button class="ghost" type="button" id="close">Close</button></div>
+<label>Task<select id="kind"><option value="csv">CSV profile</option><option value="text">Text analysis</option></select></label>
+<label>Input<textarea id="data" required maxlength="32768" rows="6" spellcheck="false"></textarea></label>
+<label>Simulate timeouts<select id="fail"><option value="0">None</option><option value="1">First attempt</option><option value="2">First two attempts</option><option value="3">All three attempts</option></select></label>
+<p>Input stays in the local database. Use sample data only.</p>
+<p id="problem" role="alert"></p>
+<button type="submit" id="send">Queue job →</button>
+</form>
+</dialog>
+</body></html>
